@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorium Siklus Air: Proses Terbentuknya Hujan — MIN 3 Bandar Lampung</title>
+    <!-- Menggunakan Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font ramah baca untuk siswa SD Kelas 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+        /* Kustomisasi slider agar nyaman disentuh di layar HP/tablet maupun diklik di komputer */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #0284c7;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 3px solid #0284c7;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+        .tab-active {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+        }
+        .tab-inactive {
+            background-color: #ffffff;
+            color: #334155;
+        }
+        .tab-inactive:hover {
+            background-color: #e0f2fe;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Identitas Sekolah & Navigasi Utama -->
+    <header class="bg-white border-b border-sky-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0" aria-hidden="true">
+                    💧
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                        Laboratorium Siklus Air
+                    </h1>
+                    <p class="text-xs text-slate-600 font-medium">
+                        IPAS Kelas 6 (Fase C) • MIN 3 Bandar Lampung
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab Langkah Belajar -->
+            <nav aria-label="Navigasi Tahapan Belajar" class="flex flex-wrap gap-1.5 sm:gap-2">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="tab-active px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+                    1. Beranda
+                </button>
+                <button onclick="switchTab('materi')" id="nav-materi" class="tab-inactive px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-sky-100 transition-all">
+                    2. Materi Inti
+                </button>
+                <button onclick="switchTab('simulasi')" id="nav-simulasi" class="tab-inactive px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-sky-100 transition-all">
+                    3. Simulasi Hujan
+                </button>
+                <button onclick="switchTab('misi')" id="nav-misi" class="tab-inactive px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-sky-100 transition-all flex items-center gap-1.5">
+                    <span>4. Misi & Refleksi</span>
+                    <span id="badge-misi-count" class="bg-amber-400 text-slate-900 text-[11px] px-1.5 py-0.5 rounded-full font-extrabold">0/3</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: BERANDA (IDENTITAS, TP, DAN PETUNJUK)          -->
+        <!-- ========================================================= -->
+        <section id="section-beranda" class="space-y-6">
+            <div class="bg-gradient-to-br from-sky-600 via-sky-500 to-cyan-500 rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full border border-white/30">
+                        Mata Pelajaran: IPAS — Kelas 6 (Fase C)
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Laboratorium Siklus Air: Proses Terbentuknya Hujan
+                    </h2>
+                    <p class="text-sky-50 text-sm sm:text-base leading-relaxed">
+                        Selamat datang para ilmuwan muda! Mari bereksperimen secara langsung mengatur panas matahari, kelembapan air, dan suhu udara di atas langit untuk menemukan bagaimana hujan terbentuk di alam.
+                    </p>
+
+                    <!-- Kartu Identitas Guru & Sekolah (Wajib Tampil Jelas) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-sky-100 font-semibold">Guru Pengampu</p>
+                            <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">Havizi Sayuti</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4">
+                            <p class="text-xs uppercase tracking-wider text-sky-100 font-semibold">Satuan Pendidikan</p>
+                            <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">MIN 3 Bandar Lampung</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 flex flex-wrap items-center gap-3">
+                        <button onclick="switchTab('simulasi')" class="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                            <span>Mulai Eksplorasi</span>
+                            <span aria-hidden="true">🚀</span>
+                        </button>
+                        <button onclick="switchTab('materi')" class="bg-white/20 hover:bg-white/30 text-white font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl border border-white/30 transition-all cursor-pointer">
+                            Pelajari Materi Dulu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tujuan Pembelajaran & Petunjuk Penggunaan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg" aria-hidden="true">🎯</span>
+                        <h3 class="text-lg font-extrabold text-slate-800">Tujuan Pembelajaran (TP)</h3>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc pl-5 leading-relaxed">
+                        <li>Mengidentifikasi 4 tahapan utama siklus air: <strong>evaporasi, kondensasi, presipitasi,</strong> dan <strong>koleksi</strong>.</li>
+                        <li>Menganalisis pengaruh panas matahari, ketersediaan air, dan suhu udara atas terhadap pembentukan awan dan hujan.</li>
+                        <li>Menemukan hubungan sebab-akibat melalui percobaan simulasi dan menyimpulkan mengapa cuaca bisa berubah.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-sky-100 shadow-sm space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg" aria-hidden="true">🧭</span>
+                        <h3 class="text-lg font-extrabold text-slate-800">Petunjuk Penggunaan</h3>
+                    </div>
+                    <ol class="space-y-2.5 text-sm sm:text-base text-slate-700 list-decimal pl-5 leading-relaxed">
+                        <li>Baca ringkasan konsep pada tab <strong>2. Materi Inti</strong> atau langsung masuk ke <strong>3. Simulasi Hujan</strong>.</li>
+                        <li>Geser 3 tombol pengatur (<em>slider</em>) dan amati perubahan pada gambar alam serta penjelasan sebab-akibatnya.</li>
+                        <li>Selesaikan 3 tantangan eksperimen di tab <strong>4. Misi & Refleksi</strong> tanpa perlu mengisi data pribadi apa pun.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: MATERI INTI RINGKAS                            -->
+        <!-- ========================================================= -->
+        <section id="section-materi" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm">
+                <div class="max-w-3xl space-y-2 mb-6">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Konsep Dasar IPAS Kelas 6</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bagaimana Hujan Terbentuk?</h2>
+                    <p class="text-sm sm:text-base text-slate-600">
+                        Air di Bumi terus bergerak berputar dalam lingkaran tak berujung yang disebut <strong>Siklus Air (Siklus Hidrologi)</strong>. Berikut adalah 4 tahapan utamanya:
+                    </p>
+                </div>
+
+                <!-- 4 Tahapan Siklus Air -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Tahap 1 -->
+                    <article class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl shadow-sm" aria-hidden="true">☀️</div>
+                            <span class="inline-block text-xs font-bold text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">Tahap 1</span>
+                            <h3 class="text-lg font-extrabold text-slate-900">Evaporasi (Penguapan)</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Panas matahari menghangatkan permukaan laut, sungai, dan danau. Air berubah wujud dari cair menjadi gas (<strong>uap air</strong>) yang ringan dan naik ke langit.
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-amber-900 bg-white/80 p-2.5 rounded-xl">
+                            Faktor kunci: Intensitas panas matahari & jumlah air.
+                        </p>
+                    </article>
+
+                    <!-- Tahap 2 -->
+                    <article class="bg-sky-50 border border-sky-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl shadow-sm" aria-hidden="true">☁️</div>
+                            <span class="inline-block text-xs font-bold text-sky-800 bg-sky-200/70 px-2.5 py-0.5 rounded-full">Tahap 2</span>
+                            <h3 class="text-lg font-extrabold text-slate-900">Kondensasi (Pengembunan)</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Semakin tinggi ke langit, suhu udara semakin dingin. Uap air mendingin dan berubah kembali menjadi titik-titik air kecil yang berkumpul membentuk <strong>awan</strong>.
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-sky-900 bg-white/80 p-2.5 rounded-xl">
+                            Faktor kunci: Pendinginan suhu udara di langit atas.
+                        </p>
+                    </article>
+
+                    <!-- Tahap 3 -->
+                    <article class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-sm" aria-hidden="true">🌧️</div>
+                            <span class="inline-block text-xs font-bold text-indigo-800 bg-indigo-200/70 px-2.5 py-0.5 rounded-full">Tahap 3</span>
+                            <h3 class="text-lg font-extrabold text-slate-900">Presipitasi (Hujan)</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Titik-titik air di dalam awan saling bergabung hingga menjadi besar dan berat. Karena udara tidak lagi kuat menahannya, air jatuh ke Bumi sebagai <strong>hujan</strong> (atau salju/es jika sangat dingin).
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-indigo-900 bg-white/80 p-2.5 rounded-xl">
+                            Faktor kunci: Awan jenuh (berat) & suhu dingin.
+                        </p>
+                    </article>
+
+                    <!-- Tahap 4 -->
+                    <article class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-sm" aria-hidden="true">🌊</div>
+                            <span class="inline-block text-xs font-bold text-emerald-800 bg-emerald-200/70 px-2.5 py-0.5 rounded-full">Tahap 4</span>
+                            <h3 class="text-lg font-extrabold text-slate-900">Koleksi & Infiltrasi</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Air hujan yang jatuh meresap ke dalam tanah (<strong>infiltrasi</strong>) diserap akar pohon, serta mengalir melalui sungai kembali berkumpul ke laut (<strong>koleksi</strong>).
+                            </p>
+                        </div>
+                        <p class="text-xs font-semibold text-emerald-900 bg-white/80 p-2.5 rounded-xl">
+                            Siklus siap dimulai kembali dari awal!
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Disclaimer Ilmiah -->
+                <div class="mt-6 bg-slate-100 border-l-4 border-sky-600 rounded-r-2xl p-4 text-xs sm:text-sm text-slate-700">
+                    <strong>Catatan:</strong> Simulasi ini merupakan model pembelajaran sederhana untuk memahami konsep dasar siklus air, bukan representasi seluruh kompleksitas cuaca sebenarnya (seperti tekanan atmosfer global, angin muson, atau topografi pegunungan).
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="switchTab('simulasi')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-2xl shadow-sm transition-all cursor-pointer">
+                        Lanjut ke Simulasi Interaktif →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 3: SIMULASI INTERAKTIF SIKLUS AIR                 -->
+        <!-- ========================================================= -->
+        <section id="section-simulasi" class="hidden space-y-5">
+            <!-- Bar Skenario Cepat -->
+            <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-800">Coba Skenario Cuaca Cepat:</h2>
+                    <p class="text-xs text-slate-500">Pilih salah satu tombol atau geser sendiri 3 variabel di bawah simulasi.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="applyPreset(85, 85, 4)" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition-all cursor-pointer">
+                        ⛈️ Hari Terik & Lembap (Hujan Deras)
+                    </button>
+                    <button onclick="applyPreset(95, 30, 24)" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-all cursor-pointer">
+                        🏜️ Kemarau Panas (Udara Atas Hangat)
+                    </button>
+                    <button onclick="applyPreset(45, 55, 11)" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold transition-all cursor-pointer">
+                        🌥️ Pagi Sejuk Berawan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Utama: Visualisasi Kanvas & Panel Kontrol -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Kolom Kiri (7 kolom di desktop): Kanvas Simulasi + Alternatif Teks -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="bg-white rounded-3xl p-3 border border-sky-200 shadow-sm">
+                        <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-sky-200 border border-slate-200">
+                            <canvas id="waterCycleCanvas" class="w-full h-full block" role="img" aria-label="Animasi interaktif siklus air yang menampilkan matahari, laut, uap air naik, awan, dan hujan sesuai pengaturan variabel."></canvas>
+                            <!-- Lencana Status Cuaca Langsung di Pojok Kanvas -->
+                            <div id="canvas-status-badge" class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-sm border border-slate-200 text-xs sm:text-sm font-extrabold text-slate-800">
+                                Status: Berawan Cerah
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alternatif Teks Aksesibel (Selalu terbarui otomatis untuk pembaca layar / nontekstual) -->
+                    <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm" aria-live="polite">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Deskripsi Visual & Aksesibilitas</span>
+                        </div>
+                        <p id="accessible-description" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Matahari bersinar sedang. Air laut menguap secara perlahan membentuk awan putih tipis di langit, dan belum turun hujan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 kolom di desktop): 3 Kontrol Variabel + Umpan Balik Sebab-Akibat -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Panel 3 Slider Variabel -->
+                    <div class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-5">
+                        <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-2">
+                            🎛️ Pengatur Variabel Alam
+                        </h3>
+
+                        <!-- Variabel 1: Intensitas Panas Matahari -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <label for="slider-sun" class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span>☀️ 1. Intensitas Panas Matahari</span>
+                                </label>
+                                <span id="val-sun" class="text-sm font-extrabold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">60%</span>
+                            </div>
+                            <input type="range" id="slider-sun" min="0" max="100" value="60" class="w-full bg-gradient-to-r from-slate-200 via-amber-300 to-orange-500">
+                            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+                                <span>Redup (0%)</span>
+                                <span>Sedang (50%)</span>
+                                <span>Sangat Terik (100%)</span>
+                            </div>
+                        </div>
+
+                        <!-- Variabel 2: Ketersediaan Sumber Air / Kelembapan -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <label for="slider-water" class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span>💧 2. Ketersediaan Air / Kelembapan</span>
+                                </label>
+                                <span id="val-water" class="text-sm font-extrabold text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200">60% (Sedang)</span>
+                            </div>
+                            <input type="range" id="slider-water" min="10" max="100" value="60" class="w-full bg-gradient-to-r from-amber-100 via-sky-300 to-blue-600">
+                            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+                                <span>Rendah (10%)</span>
+                                <span>Sedang (55%)</span>
+                                <span>Tinggi (100%)</span>
+                            </div>
+                        </div>
+
+                        <!-- Variabel 3: Suhu Udara Atas / Pendinginan -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center">
+                                <label for="slider-temp" class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                                    <span>❄️ 3. Suhu Udara Atas (Langit)</span>
+                                </label>
+                                <span id="val-temp" class="text-sm font-extrabold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200">12°C</span>
+                            </div>
+                            <input type="range" id="slider-temp" min="-5" max="30" value="12" class="w-full bg-gradient-to-r from-cyan-400 via-sky-200 to-rose-400">
+                            <div class="flex justify-between text-[11px] text-slate-500 font-medium">
+                                <span>Dingin Ekstrem (-5°C)</span>
+                                <span>Sejuk (12°C)</span>
+                                <span>Hangat (30°C)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Umpan Balik Real-Time (Sebab-Akibat) -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-md space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-300">
+                                📊 Analisis Proses Saat Ini
+                            </h3>
+                            <span id="rain-pill" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-700 text-slate-200">
+                                Tidak Hujan
+                            </span>
+                        </div>
+
+                        <!-- Indikator 3 Tahap -->
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700">
+                                <p class="text-[11px] text-slate-400">Evaporasi</p>
+                                <p id="stat-evap" class="text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">Sedang</p>
+                            </div>
+                            <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700">
+                                <p class="text-[11px] text-slate-400">Kondensasi</p>
+                                <p id="stat-cond" class="text-xs sm:text-sm font-extrabold text-sky-300 mt-0.5">Sedang</p>
+                            </div>
+                            <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-700">
+                                <p class="text-[11px] text-slate-400">Presipitasi</p>
+                                <p id="stat-prec" class="text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5">Belum Turun</p>
+                            </div>
+                        </div>
+
+                        <!-- Penjelasan Sebab-Akibat Dinamis -->
+                        <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700/80">
+                            <p class="text-xs font-bold text-amber-300 mb-1">Mengapa ini terjadi?</p>
+                            <p id="causal-explanation" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Panas matahari cukup untuk menguapkan air laut, tetapi suhu udara atas belum cukup dingin untuk membuat titik-titik air di awan menjadi berat dan jatuh sebagai hujan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer wajib di area simulasi -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+                <span class="text-base leading-none" aria-hidden="true">ℹ️</span>
+                <p>
+                    <strong>Catatan:</strong> Simulasi ini merupakan model pembelajaran sederhana untuk memahami konsep dasar siklus air, bukan representasi seluruh kompleksitas cuaca sebenarnya.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 4: MISI EKSPLORASI & REFLEKSI                     -->
+        <!-- ========================================================= -->
+        <section id="section-misi" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Tantangan Ilmuwan Muda</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Misi Eksplorasi Siklus Air</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Atur variabel di tab <strong>3. Simulasi Hujan</strong>, lalu tekan tombol <strong>"Cek Hasil Simulasi Saya"</strong> pada setiap misi di bawah ini!
+                        </p>
+                    </div>
+                    <button onclick="switchTab('simulasi')" class="shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all cursor-pointer">
+                        ← Kembali ke Simulasi
+                    </button>
+                </div>
+
+                <!-- Daftar 3 Misi Eksplorasi -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- MISI 1 -->
+                    <div id="card-misi-1" class="rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between space-y-4 bg-slate-50/50 transition-all">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-sky-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Misi 1</span>
+                                <span id="status-misi-1" class="text-xs font-bold text-slate-500">Belum Selesai</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900">Hujan Deras di Bandar Lampung!</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Ciptakan kondisi cuaca yang menghasilkan <strong>Hujan Deras</strong>! Petunjuk: Butuh panas matahari tinggi, air melimpah, dan udara atas yang dingin.
+                            </p>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div id="feedback-misi-1" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
+                            <button onclick="checkMission(1)" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm transition-all cursor-pointer">
+                                Cek Hasil Simulasi Saya
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MISI 2 -->
+                    <div id="card-misi-2" class="rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between space-y-4 bg-slate-50/50 transition-all">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-500 text-slate-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">Misi 2</span>
+                                <span id="status-misi-2" class="text-xs font-bold text-slate-500">Belum Selesai</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900">Terik Tapi Tidak Hujan?</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Matahari bersinar sangat terik (&ge; 80%) sehingga penguapan terjadi, tetapi <strong>hujan tetap tidak turun</strong> dan awan sulit menebal. Mengapa bisa begitu? Atur simulasinya!
+                            </p>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div id="feedback-misi-2" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
+                            <button onclick="checkMission(2)" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm transition-all cursor-pointer">
+                                Cek Hasil Simulasi Saya
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MISI 3 -->
+                    <div id="card-misi-3" class="rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between space-y-4 bg-slate-50/50 transition-all">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Misi 3</span>
+                                <span id="status-misi-3" class="text-xs font-bold text-slate-500">Belum Selesai</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-slate-900">Gerimis Ringan di Sore Hari</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Atur variabel agar terjadi <strong>Gerimis Ringan</strong> (bukan hujan deras dan bukan hujan salju/es). Seimbangkan panas matahari, air, dan suhu udara atas!
+                            </p>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div id="feedback-misi-3" class="hidden text-xs p-3 rounded-xl leading-relaxed"></div>
+                            <button onclick="checkMission(3)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-sm transition-all cursor-pointer">
+                                Cek Hasil Simulasi Saya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simpulan & Refleksi Pembelajaran -->
+                <div class="bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl" aria-hidden="true">📝</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Simpulan & Refleksi Belajar</h3>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Dari percobaanmu di <strong>Laboratorium Siklus Air</strong>, kita dapat menyimpulkan bahwa hujan tidak terjadi begitu saja. Diperlukan kerja sama antara <strong>panas matahari</strong> (untuk evaporasi), <strong>ketersediaan air</strong> (sebagai bahan uap air), dan <strong>pendinginan suhu udara atas</strong> (untuk kondensasi hingga awan menjadi jenuh).
+                    </p>
+                    <div class="bg-white rounded-xl p-4 border border-sky-100 space-y-2">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Pertanyaan Refleksi (Diskusikan bersama Guru & Teman):</p>
+                        <ul class="text-sm text-slate-700 list-disc pl-5 space-y-1">
+                            <li>Apa yang akan terjadi pada siklus air di lingkungan kita jika banyak pohon ditebang dan daerah resapan air berkurang?</li>
+                            <li>Mengapa menjaga kebersihan sungai dan laut sangat penting bagi kualitas air hujan yang turun kembali ke Bumi?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="bg-white border-t border-sky-100 py-4 px-4 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 text-center sm:text-left">
+            <p><strong>Laboratorium Siklus Air</strong> • IPAS Kelas 6 (Fase C)</p>
+            <p>Guru: <strong>Havizi Sayuti</strong> • <strong>MIN 3 Bandar Lampung</strong></p>
+        </div>
+    </footer>
+
+    <!-- Logika Interaktif, Simulasi Kanvas HTML5, dan Evaluasi Misi -->
+    <script>
+        // ==========================================
+        // 1. STATE APLIKASI & VARIABEL SIMULASI
+        // ==========================================
+        const state = {
+            sun: 60,        // 0 - 100 (%)
+            water: 60,      // 10 - 100 (%)
+            temp: 12,       // -5 - 30 (°C)
+            missionsCompleted: { 1: false, 2: false, 3: false }
+        };
+
+        // Elemen DOM
+        const sliderSun = document.getElementById('slider-sun');
+        const sliderWater = document.getElementById('slider-water');
+        const sliderTemp = document.getElementById('slider-temp');
+
+        const valSun = document.getElementById('val-sun');
+        const valWater = document.getElementById('val-water');
+        const valTemp = document.getElementById('val-temp');
+
+        const statEvap = document.getElementById('stat-evap');
+        const statCond = document.getElementById('stat-cond');
+        const statPrec = document.getElementById('stat-prec');
+        const rainPill = document.getElementById('rain-pill');
+        const canvasStatusBadge = document.getElementById('canvas-status-badge');
+        const causalExplanation = document.getElementById('causal-explanation');
+        const accessibleDescription = document.getElementById('accessible-description');
+
+        // ==========================================
+        // 2. NAVIGASI TAB HALAMAN
+        // ==========================================
+        function switchTab(tabName) {
+            const sections = ['beranda', 'materi', 'simulasi', 'misi'];
+            sections.forEach(sec => {
+                const sectionEl = document.getElementById(`section-${sec}`);
+                const navEl = document.getElementById(`nav-${sec}`);
+                if (sec === tabName) {
+                    sectionEl.classList.remove('hidden');
+                    navEl.classList.remove('tab-inactive');
+                    navEl.classList.add('tab-active');
+                } else {
+                    sectionEl.classList.add('hidden');
+                    navEl.classList.remove('tab-active');
+                    navEl.classList.add('tab-inactive');
+                }
+            });
+
+            // Pastikan ukuran kanvas dihitung ulang saat tab simulasi dibuka
+            if (tabName === 'simulasi') {
+                resizeCanvas();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 3. LOGIKA MODEL ILMIAH SIKLUS AIR
+        // ==========================================
+        function calculateWeatherModel() {
+            const { sun, water, temp } = state;
+
+            // 1. Laju Evaporasi dipengaruhi panas matahari dan ketersediaan air
+            const evapScore = (sun * 0.65) + (water * 0.35);
+            let evapLevel = 'Sangat Rendah';
+            if (evapScore >= 70) evapLevel = 'Tinggi';
+            else if (evapScore >= 40) evapLevel = 'Sedang';
+            else if (evapScore >= 18) evapLevel = 'Rendah';
+
+            // 2. Kondensasi dipengaruhi suplai uap air (evapScore) dan suhu dingin di langit atas
+            // Semakin rendah temp (mendekati -5°C), faktor pendinginan semakin kuat (0 hingga 1)
+            const coolingFactor = Math.max(0, Math.min(1, (26 - temp) / 31));
+            const cloudDensity = Math.min(100, (evapScore * 0.55) + (coolingFactor * 55 * (evapScore / 100)));
+
+            let condLevel = 'Minim';
+            if (cloudDensity >= 68) condLevel = 'Tebal (Jenuh)';
+            else if (cloudDensity >= 38) condLevel = 'Sedang';
+            else if (cloudDensity >= 18) condLevel = 'Tipis';
+
+            // 3. Presipitasi (Jenis Hujan)
+            // Syarat presipitasi: awan cukup jenuh (cloudDensity >= 56) dan suhu udara atas cukup dingin (temp <= 15)
+            let precipType = 'none'; // 'none', 'drizzle', 'heavy', 'snow'
+            let precipLabel = 'Tidak Hujan';
+
+            if (cloudDensity >= 55 && temp <= 16) {
+                if (temp <= 0) {
+                    precipType = 'snow';
+                    precipLabel = 'Hujan Salju / Es';
+                } else if (cloudDensity >= 74 && temp <= 9 && evapScore >= 65) {
+                    precipType = 'heavy';
+                    precipLabel = 'Hujan Deras';
+                } else {
+                    precipType = 'drizzle';
+                    precipLabel = 'Gerimis Ringan';
+                }
+            }
+
+            // 4. Penjelasan Sebab-Akibat Dinamis (Ramah Anak)
+            let explanation = '';
+            if (sun < 20) {
+                explanation = 'Panas matahari sangat redup sehingga penguapan (evaporasi) dari laut hampir tidak terjadi. Tanpa uap air yang naik, awan hujan sulit terbentuk.';
+            } else if (water < 25) {
+                explanation = 'Ketersediaan sumber air sangat rendah (kering). Meskipun matahari panas, uap air yang naik terlalu sedikit untuk membentuk awan hujan.';
+            } else if (temp > 16) {
+                explanation = 'Matahari menguapkan air dengan baik, tetapi suhu udara di langit atas terlalu hangat (' + temp + '°C). Uap air sulit mengembun menjadi titik air berat sehingga hujan tidak turun.';
+            } else if (precipType === 'none') {
+                explanation = 'Uap air mulai membentuk awan, namun kumpulan titik air di awan belum cukup berat (jenuh) untuk jatuh ke Bumi sebagai hujan.';
+            } else if (precipType === 'drizzle') {
+                explanation = 'Penguapan air dan pendinginan udara atas (' + temp + '°C) berada pada tingkat sedang. Awan mulai jenuh dan menurunkan gerimis ringan ke daratan dan laut.';
+            } else if (precipType === 'heavy') {
+                explanation = 'Panas matahari tinggi menguapkan banyak air laut, lalu udara dingin di atas (' + temp + '°C) mempercepat kondensasi. Awan menjadi sangat tebal dan berat sehingga turun hujan deras!';
+            } else if (precipType === 'snow') {
+                explanation = 'Awan sangat jenuh oleh uap air dan suhu udara atas berada pada titik beku (' + temp + '°C). Titik-titik air membeku dan jatuh sebagai kristal salju/hujan es!';
+            }
+
+            return {
+                evapScore,
+                evapLevel,
+                coolingFactor,
+                cloudDensity,
+                condLevel,
+                precipType,
+                precipLabel,
+                explanation
+            };
+        }
+
+        function updateUI() {
+            const model = calculateWeatherModel();
+
+            // Update label nilai slider
+            valSun.textContent = `${state.sun}%`;
+            let waterDesc = state.water < 35 ? 'Rendah' : (state.water < 70 ? 'Sedang' : 'Tinggi');
+            valWater.textContent = `${state.water}% (${waterDesc})`;
+            valTemp.textContent = `${state.temp}°C`;
+
+            // Update panel analisis
+            statEvap.textContent = model.evapLevel;
+            statCond.textContent = model.condLevel;
+            statPrec.textContent = model.precipLabel;
+            rainPill.textContent = model.precipLabel;
+            canvasStatusBadge.textContent = `Status: ${model.precipLabel}`;
+            causalExplanation.textContent = model.explanation;
+
+            // Warna lencana status
+            rainPill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full ';
+            if (model.precipType === 'heavy') {
+                rainPill.className += 'bg-indigo-500 text-white';
+            } else if (model.precipType === 'drizzle') {
+                rainPill.className += 'bg-sky-500 text-white';
+            } else if (model.precipType === 'snow') {
+                rainPill.className += 'bg-cyan-300 text-slate-900';
+            } else {
+                rainPill.className += 'bg-slate-700 text-slate-200';
+            }
+
+            // Update alternatif teks aksesibilitas
+            accessibleDescription.textContent = `Visualisasi saat ini: Matahari bersinar pada intensitas ${state.sun}%, ketersediaan air ${state.water}%, dan suhu udara atas ${state.temp}°C. Laju evaporasi tergolong ${model.evapLevel.toLowerCase()}, kondisi awan ${model.condLevel.toLowerCase()}, dan status presipitasi adalah ${model.precipLabel}. ${model.explanation}`;
+
+            return model;
+        }
+
+        function applyPreset(sunVal, waterVal, tempVal) {
+            state.sun = sunVal;
+            state.water = waterVal;
+            state.temp = tempVal;
+
+            sliderSun.value = sunVal;
+            sliderWater.value = waterVal;
+            sliderTemp.value = tempVal;
+
+            updateUI();
+        }
+
+        // Event listener slider
+        sliderSun.addEventListener('input', (e) => {
+            state.sun = parseInt(e.target.value, 10);
+            updateUI();
+        });
+        sliderWater.addEventListener('input', (e) => {
+            state.water = parseInt(e.target.value, 10);
+            updateUI();
+        });
+        sliderTemp.addEventListener('input', (e) => {
+            state.temp = parseInt(e.target.value, 10);
+            updateUI();
+        });
+
+        // ==========================================
+        // 4. ANIMASI HTML5 CANVAS SIKLUS AIR
+        // ==========================================
+        const canvas = document.getElementById('waterCycleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Partikel animasi: uap air naik & tetesan hujan/salju turun
+        const vaporParticles = [];
+        const rainParticles = [];
+
+        for (let i = 0; i < 45; i++) {
+            vaporParticles.push({
+                x: Math.random() * 0.42 + 0.04, // Area laut (kiri)
+                y: Math.random() * 0.45 + 0.30,
+                speed: Math.random() * 0.002 + 0.001,
+                wobble: Math.random() * Math.PI * 2
+            });
+        }
+
+        for (let i = 0; i < 140; i++) {
+            rainParticles.push({
+                x: Math.random() * 0.78 + 0.12,
+                y: Math.random() * 0.65 + 0.25,
+                speed: Math.random() * 0.012 + 0.008,
+                length: Math.random() * 10 + 8
+            });
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        let animTime = 0;
+
+        function drawCloud(x, y, scale, darkness) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+
+            // Warna awan berubah dari putih bersih (255) ke kelabu mendung (95)
+            const shade = Math.round(255 - darkness * 155);
+            ctx.fillStyle = `rgb(${shade}, ${shade + 4}, ${Math.min(255, shade + 12)})`;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 32, 0, Math.PI * 2);
+            ctx.arc(28, -10, 38, 0, Math.PI * 2);
+            ctx.arc(64, -4, 34, 0, Math.PI * 2);
+            ctx.arc(92, 6, 26, 0, Math.PI * 2);
+            ctx.arc(-26, 8, 24, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawTree(x, y, scale) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            // Batang
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(-4, 0, 8, 22);
+            // Daun rimbun
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.arc(0, -6, 16, 0, Math.PI * 2);
+            ctx.arc(-11, 2, 12, 0, Math.PI * 2);
+            ctx.arc(11, 2, 12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function renderSimulation() {
+            animTime += 0.03;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = rect.width || 640;
+            const h = rect.height || 400;
+
+            const model = calculateWeatherModel();
+
+            // 1. Langit (Berubah cerah atau mendung kelabu sesuai kepadatan awan & hujan)
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+            if (model.precipType === 'heavy') {
+                skyGrad.addColorStop(0, '#475569');
+                skyGrad.addColorStop(1, '#94a3b8');
+            } else if (model.precipType === 'drizzle' || model.precipType === 'snow') {
+                skyGrad.addColorStop(0, '#64748b');
+                skyGrad.addColorStop(1, '#cbd5e1');
+            } else {
+                skyGrad.addColorStop(0, '#0284c7');
+                skyGrad.addColorStop(1, '#bae6fd');
+            }
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Matahari (Kiri Atas) — Ukuran & cahaya mengikuti slider sun
+            const sunX = w * 0.13;
+            const sunY = h * 0.17;
+            const sunRadius = (w * 0.035) + (state.sun / 100) * (w * 0.035);
+            const sunAlpha = 0.25 + (state.sun / 100) * 0.75;
+
+            ctx.save();
+            // Halo cahaya matahari
+            const glow = ctx.createRadialGradient(sunX, sunY, sunRadius * 0.5, sunX, sunY, sunRadius * 2.4);
+            glow.addColorStop(0, `rgba(253, 224, 71, ${sunAlpha * 0.8})`);
+            glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, sunRadius * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Inti matahari
+            ctx.fillStyle = `rgba(250, 204, 21, ${sunAlpha})`;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // 3. Gunung & Bukit Latar Belakang (Kanan)
+            ctx.fillStyle = '#059669';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.45, h * 0.76);
+            ctx.quadraticCurveTo(w * 0.68, h * 0.42, w * 0.88, h * 0.68);
+            ctx.lineTo(w, h * 0.55);
+            ctx.lineTo(w, h * 0.78);
+            ctx.closePath();
+            ctx.fill();
+
+            // 4. Laut / Danau (Kiri Bawah) — Ketinggian air mengikuti slider water
+            const waterLevelOffset = ((100 - state.water) / 100) * (h * 0.06);
+            const seaTop = h * 0.74 + waterLevelOffset;
+            const seaGrad = ctx.createLinearGradient(0, seaTop, 0, h);
+            seaGrad.addColorStop(0, '#0ea5e9');
+            seaGrad.addColorStop(1, '#0369a1');
+            ctx.fillStyle = seaGrad;
+            ctx.fillRect(0, seaTop, w * 0.56, h - seaTop);
+
+            // Gelombang air lembut
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 2;
+            for (let row = 0; row < 3; row++) {
+                ctx.beginPath();
+                const wy = seaTop + 12 + row * 18;
+                for (let wx = 10; wx < w * 0.50; wx += 15) {
+                    const offset = Math.sin(wx * 0.05 + animTime + row) * 3;
+                    if (wx === 10) ctx.moveTo(wx, wy + offset);
+                    else ctx.lineTo(wx, wy + offset);
+                }
+                ctx.stroke();
+            }
+
+            // 5. Daratan Hijau (Kanan Bawah)
+            ctx.fillStyle = '#16a34a';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.48, h);
+            ctx.lineTo(w * 0.52, h * 0.73);
+            ctx.quadraticCurveTo(w * 0.75, h * 0.68, w, h * 0.71);
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+
+            // Aliran Sungai Koleksi kembali ke laut
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = model.precipType !== 'none' ? 6 : 3;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.76, h * 0.70);
+            ctx.quadraticCurveTo(w * 0.62, h * 0.73, w * 0.51, seaTop + 4);
+            ctx.stroke();
+
+            // Pepohonan di daratan
+            drawTree(w * 0.63, h * 0.69, 0.85);
+            drawTree(w * 0.82, h * 0.68, 1.0);
+            drawTree(w * 0.91, h * 0.70, 0.9);
+
+            // 6. Partikel Uap Air Naik (Evaporasi)
+            const activeVapors = Math.round((model.evapScore / 100) * vaporParticles.length);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = 2;
+
+            for (let i = 0; i < activeVapors; i++) {
+                const p = vaporParticles[i];
+                p.y -= p.speed * (0.5 + state.sun / 60);
+                if (p.y < 0.25) {
+                    p.y = 0.72;
+                    p.x = Math.random() * 0.42 + 0.05;
+                }
+                const px = p.x * w + Math.sin(animTime * 2 + p.wobble) * 5;
+                const py = p.y * h;
+
+                // Gambar garis gelombang uap naik
+                ctx.beginPath();
+                ctx.moveTo(px, py + 10);
+                ctx.quadraticCurveTo(px - 4, py + 5, px, py);
+                ctx.quadraticCurveTo(px + 4, py - 5, px, py - 10);
+                ctx.stroke();
+            }
+
+            // 7. Awan Kondensasi di Langit
+            const cloudCount = Math.max(1, Math.ceil((model.cloudDensity / 100) * 4));
+            const darkness = Math.min(1, model.cloudDensity / 95);
+            const baseScale = (w / 680) * (0.65 + (model.cloudDensity / 100) * 0.55);
+
+            const cloudPositions = [
+                { x: 0.34, y: 0.22 },
+                { x: 0.54, y: 0.19 },
+                { x: 0.73, y: 0.23 },
+                { x: 0.44, y: 0.26 }
+            ];
+
+            for (let i = 0; i < cloudCount; i++) {
+                const cp = cloudPositions[i];
+                const drift = Math.sin(animTime * 0.4 + i) * 8;
+                drawCloud(cp.x * w + drift, cp.y * h, baseScale, darkness);
+            }
+
+            // 8. Presipitasi (Hujan / Gerimis / Salju)
+            if (model.precipType !== 'none') {
+                let activeDrops = 45;
+                let dropSpeedMult = 1;
+                if (model.precipType === 'heavy') {
+                    activeDrops = 135;
+                    dropSpeedMult = 1.6;
+                } else if (model.precipType === 'snow') {
+                    activeDrops = 95;
+                    dropSpeedMult = 0.55;
+                }
+
+                for (let i = 0; i < activeDrops; i++) {
+                    const r = rainParticles[i];
+                    r.y += r.speed * dropSpeedMult;
+                    if (r.y > 0.75) {
+                        r.y = 0.26;
+                        r.x = Math.random() * 0.62 + 0.26;
+                    }
+
+                    const rx = r.x * w;
+                    const ry = r.y * h;
+
+                    if (model.precipType === 'snow') {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(rx + Math.sin(animTime + i) * 4, ry, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.strokeStyle = model.precipType === 'heavy' ? '#38bdf8' : '#7dd3fc';
+                        ctx.lineWidth = model.precipType === 'heavy' ? 2.2 : 1.4;
+                        ctx.beginPath();
+                        ctx.moveTo(rx, ry);
+                        ctx.lineTo(rx - 3, ry + r.length);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Label edukatif ringkas di dalam kanvas
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.fillText('1. Evaporasi ↑', w * 0.22, h * 0.55);
+            ctx.fillText(`2. Kondensasi (${state.temp}°C)`, w * 0.48, h * 0.11);
+            if (model.precipType !== 'none') {
+                ctx.fillText(`3. ${model.precipLabel} ↓`, w * 0.62, h * 0.48);
+            }
+            ctx.fillText('4. Koleksi & Resapan', w * 0.58, h * 0.88);
+
+            requestAnimationFrame(renderSimulation);
+        }
+
+        // ==========================================
+        // 5. EVALUASI MISI EKSPLORASI MURID
+        // ==========================================
+        function checkMission(missionId) {
+            const model = calculateWeatherModel();
+            const feedbackEl = document.getElementById(`feedback-misi-${missionId}`);
+            const statusEl = document.getElementById(`status-misi-${missionId}`);
+            const cardEl = document.getElementById(`card-misi-${missionId}`);
+
+            let isSuccess = false;
+            let message = '';
+
+            if (missionId === 1) {
+                // Misi 1: Hujan Deras
+                if (model.precipType === 'heavy') {
+                    isSuccess = true;
+                    message = '🎉 Hebat! Kamu berhasil membuat hujan deras! Panas matahari tinggi, air melimpah, dan suhu udara atas dingin membuat awan sangat jenuh.';
+                } else {
+                    message = `Belum tepat (Status saat ini: ${model.precipLabel}). Coba naikkan panas matahari & ketersediaan air hingga tinggi, lalu turunkan suhu udara atas hingga cukup dingin (sekitar 2°C - 8°C).`;
+                }
+            } else if (missionId === 2) {
+                // Misi 2: Matahari terik (>= 80%), tapi tidak turun hujan
+                if (state.sun >= 80 && model.precipType === 'none') {
+                    isSuccess = true;
+                    message = '🎉 Tepat sekali! Meskipun matahari sangat terik, hujan tidak turun karena suhu udara atas terlalu hangat atau ketersediaan air terlalu sedikit untuk membuat awan jenuh.';
+                } else if (state.sun < 80) {
+                    message = `Panas matahari saat ini masih ${state.sun}%. Atur panas matahari menjadi sangat terik (minimal 80%), namun pastikan hujan tetap tidak turun!`;
+                } else {
+                    message = `Matahari sudah terik, tetapi saat ini masih turun ${model.precipLabel}. Coba ubah suhu udara atas menjadi hangat (di atas 17°C) atau kurangi ketersediaan air.`;
+                }
+            } else if (missionId === 3) {
+                // Misi 3: Gerimis Ringan
+                if (model.precipType === 'drizzle') {
+                    isSuccess = true;
+                    message = '🎉 Luar biasa! Kamu berhasil menciptakan gerimis ringan dengan menyeimbangkan penguapan dan pendinginan suhu udara atas.';
+                } else {
+                    message = `Status saat ini adalah "${model.precipLabel}". Untuk membuat Gerimis Ringan, atur panas matahari & air di tingkat sedang (sekitar 55%-70%) dengan suhu udara atas sejuk (8°C - 14°C).`;
+                }
+            }
+
+            feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+            if (isSuccess) {
+                state.missionsCompleted[missionId] = true;
+                feedbackEl.classList.add('bg-emerald-100', 'text-emerald-900');
+                statusEl.textContent = '✅ Berhasil!';
+                statusEl.className = 'text-xs font-extrabold text-emerald-700';
+                cardEl.classList.remove('border-slate-200');
+                cardEl.classList.add('border-emerald-400', 'bg-emerald-50/30');
+            } else {
+                feedbackEl.classList.add('bg-amber-100', 'text-amber-900');
+            }
+
+            feedbackEl.textContent = message;
+
+            // Update badge total misi selesai di header
+            const totalDone = Object.values(state.missionsCompleted).filter(Boolean).length;
+            document.getElementById('badge-misi-count').textContent = `${totalDone}/3`;
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function () {
+            resizeCanvas();
+            updateUI();
+            renderSimulation();
+        };
+    </script>
+</body>
+</html>
